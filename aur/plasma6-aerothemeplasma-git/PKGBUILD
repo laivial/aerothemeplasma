@@ -43,14 +43,14 @@ build() {
 	ninja
 	cd ../..
 
-	msg2 "Building kwin decorations and effects.."
-	cd "$srcdir/$pkgname/kwin"
-	cd "decoration/breeze-"*
-	mkdir build
-	cd build
-	cmake -DCMAKE_INSTALL_PREFIX=/usr -G Ninja ..
-	ninja
-	cd ../../..
+	#msg2 "Building kwin decorations and effects.."
+	#cd "$srcdir/$pkgname/kwin"
+	#cd "decoration/breeze-"*
+	#mkdir build
+	#cd build
+	#cmake -DCMAKE_INSTALL_PREFIX=/usr -G Ninja ..
+	#ninja
+	#cd ../../..
 
 	cd effects_cpp
 	for i in *; do
@@ -73,11 +73,6 @@ package() {
 	cd "../../sevenstart_src/build"
 	DESTDIR=$pkgdir ninja install
 	cd "../../"
-
-	msg2 "Copying decorations and effects..."
-	cd "$srcdir/$pkgname/kwin"
-	cd decoration/breeze-*/build
-	DESTDIR=$pkgdir ninja install
 
 	cd "../../../effects_cpp"
 	for i in *; do

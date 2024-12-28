@@ -1,0 +1,26 @@
+pkgbase = plamsa6-theme-aerothemeplasma-git
+	pkgdesc = This is a project which aims to recreate the look and feel of Windows 7 as much as possible on KDE Plasma, whilst adapting the design to fit in with modern features provided by KDE Plasma and Linux.
+	pkgver = r195.11fd4c7
+	pkgrel = 1
+	url = https://gitgud.io/wackyideas/aerothemeplasma
+	arch = any
+	license = AGPL
+	makedepends = cmake
+	makedepends = extra-cmake-modules
+	makedepends = ninja
+	depends = kvantum
+	depends = qt6-virtualkeyboard
+	depends = qt6-multimedia
+	depends = qt6-5compat
+	depends = plasma-wayland-protocols
+	depends = plasma5support
+	depends = libplasma
+	depends = ttf-segoe-ui-variable
+	depends = qt6-quick3d
+	depends = kwin
+	provides = plamsa6-theme-aerothemeplasma
+	conflicts = plamsa6-aerothemeplasma
+	source = plamsa6-theme-aerothemeplasma-git::git+https://gitgud.io/wackyideas/aerothemeplasma.git
+	md5sums = SKIP
+
+pkgname = plamsa6-theme-aerothemeplasma-git
