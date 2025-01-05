@@ -43,16 +43,7 @@ build() {
 	ninja
 	cd ../..
 
-	#msg2 "Building kwin decorations and effects.."
-	#cd "$srcdir/$pkgname/kwin"
-	#cd "decoration/breeze-"*
-	#mkdir build
-	#cd build
-	#cmake -DCMAKE_INSTALL_PREFIX=/usr -G Ninja ..
-	#ninja
-	#cd ../../..
-
-	cd effects_cpp
+	cd $srcdir/$pkgname/kwin/effects_cpp
 	for i in *; do
 		msg2 "Building $i..."
 		cd $i
@@ -74,7 +65,7 @@ package() {
 	DESTDIR=$pkgdir ninja install
 	cd "../../"
 
-	cd "../../../effects_cpp"
+	cd "$srcdir/$pkgname/kwin/effects_cpp"
 	for i in *; do
 		msg2 "Installing $i..."
 		cd $i/build
