@@ -1,6 +1,6 @@
 # Maintainer: Chloe Fontenot <foley2431@gmail.com>
 pkgname=plasma6-aerothemeplasma-smod-git
-pkgver=r195.11fd4c7
+pkgver=r212.099ee1f
 pkgrel=1
 pkgdesc="SMOD stuff for AeroThemePlasma"
 arch=(any)
@@ -24,7 +24,7 @@ pkgver() {
 build() {
 	msg2 "Building kwin decorations and effects.."
 	cd "$srcdir/$pkgname/kwin"
-	cd "decoration/breeze-"*
+	cd "decoration/"
 	mkdir build
 	cd build
 	cmake -DCMAKE_INSTALL_PREFIX=/usr -G Ninja ..
@@ -32,8 +32,7 @@ build() {
 }
 
 package() {
-	msg2 "Copying decorations and effects..."
 	cd "$srcdir/$pkgname/kwin"
-	cd decoration/breeze-*/build
+	cd decoration/build
 	DESTDIR=$pkgdir ninja install
 }
