@@ -7,6 +7,7 @@
 3. [KWin components](#kwin)
 4. [Miscellaneous components](#misc)
 5. [Configuring AeroThemePlasma](#conf)
+6. [NixOS Configuration (Experimental)](#nixos)
 
 ## Prerequisites <a name="preq"></a>
 
@@ -185,3 +186,30 @@ echo -e "Microsoft Windows [Version 6.1.7600]\nCopyright (c) 2009 Microsoft Corp
 ```
 
 14. In the terminal emulator of your choice (e.g Konsole), set the font to [TerminalVector](https://www.yohng.com/software/terminalvector.html), size 9pt. Disable smooth font rendering and bold text, reduce the line spacing and margins to 0px, set the cursor shape to underline, and enable cursor blinking. 
+
+## NixOS Configuration (Experimental) <a name="nixos"></a>
+
+For users running NixOS, you can use the provided Nix configuration files to install and configure AeroThemePlasma. This method is still a work in progress, and some components or features may not work as expected. Please report any issues you encounter.
+
+### Using Nix Flake
+
+The `flake.nix` file in the `nix` directory defines a NixOS configuration that includes AeroThemePlasma. It uses the `nixpkgs`, `home-manager`, and `plasma-manager` inputs to set up the system and user environment.
+
+- **flake.nix**: Defines the overall structure of the NixOS configuration, including the system and user modules.
+- **system.nix**: Configures system-wide settings, including environment variables, system packages, and services like Plasma 6 and SDDM.
+- **user.nix**: Sets up user-specific configurations, including Plasma settings, shortcuts, and file symlinks for theme components.
+- **aerothemeplasma.nix**: Defines the build instructions for various AeroThemePlasma components, such as KWin effects, decorations, and plasmoids.
+
+To use this configuration:
+
+1. Clone the AeroThemePlasma repository to your system.
+2. Navigate to the `nix` directory.
+3. Apply the configuration using the flake:
+   ```bash
+   nixos-rebuild switch --flake .#aerotheme-example
+   ```
+   This command builds and applies the configuration named `aerotheme-example` defined in `flake.nix`.
+
+**Note**: Ensure you have flakes enabled in your NixOS configuration. This setup is experimental, and you might need to adjust paths or settings based on your system. For detailed customization, refer to the contents of `system.nix` and `user.nix`.
+
+If you encounter issues, consider manually adjusting the configurations in `user.nix` or `system.nix` to match your setup, or report them to the project repository for assistance.
