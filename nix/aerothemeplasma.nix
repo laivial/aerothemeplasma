@@ -11,7 +11,7 @@
 }: let
   themeRepo = fetchzip {
     url = "https://gitgud.io/wackyideas/aerothemeplasma/-/archive/master/aerothemeplasma-master.zip";
-    sha256 = "sha256-vnYi1uV3HUAAyZhPMPazI/1V6x88QoknKNBiMiVBGYA=";
+    sha256 = "sha256-rMwEkfwVgzcVZNYhecXnD6B7nEsofOY7wFWU7GoonU8=";
   };
 
   aerothemeplasma-git = themeRepo;
@@ -90,15 +90,16 @@
     libplasma.dev
   ];
 
-  x11Deps = with pkgs; [
+  waylandDeps = with pkgs; [
+    wayland
+    wayland-protocols
     libepoxy
-    xorg.libX11
-    xorg.xcbutil
   ];
 
   commonCmakeFlags = [
     "-DCMAKE_BUILD_TYPE=Release"
     "-DBUILD_KF6=ON"
+    "-DKWIN_BUILD_WAYLAND=ON"
     "-DCMAKE_INSTALL_PREFIX=$out"
     "-DKDE_INSTALL_PLUGINDIR=lib/qt-6/plugins" # it's qt-6 on Nix for some reason
     "-DKDE_INSTALL_QMLDIR=lib/qt-6/qml" # no idea why
@@ -112,7 +113,7 @@
     name = "aerotheme-decoration";
     src = "${themeRepo}/kwin/decoration";
     nativeBuildInputs = commonNativeBuildInputs ++ [pkgs.pkg-config];
-    buildInputs = qt6Deps ++ kf6Deps ++ kf6DevDeps ++ plasmaDeps ++ x11Deps ++ [pkgs.kdePackages.libplasma];
+    buildInputs = qt6Deps ++ kf6Deps ++ kf6DevDeps ++ plasmaDeps ++ waylandDeps ++ [pkgs.kdePackages.libplasma];
     configurePhase = ''
       cmake -B build -G Ninja ${lib.concatStringsSep " " commonCmakeFlags}
     '';
@@ -128,7 +129,7 @@
     name = "aerotheme-smodsnap";
     src = "${themeRepo}/kwin/effects_cpp/kwin-effect-smodsnap-v2";
     nativeBuildInputs = commonNativeBuildInputs ++ [pkgs.pkg-config];
-    buildInputs = qt6Deps ++ kf6Deps ++ kf6DevDeps ++ plasmaDeps ++ x11Deps ++ [decoration];
+    buildInputs = qt6Deps ++ kf6Deps ++ kf6DevDeps ++ plasmaDeps ++ waylandDeps ++ [decoration];
     configurePhase = ''
       cmake -B build -G Ninja ${lib.concatStringsSep " " commonCmakeFlags}
     '';
@@ -144,7 +145,7 @@
     name = "aerotheme-smodglow";
     src = "${themeRepo}/kwin/effects_cpp/smodglow";
     nativeBuildInputs = commonNativeBuildInputs ++ [pkgs.pkg-config];
-    buildInputs = qt6Deps ++ kf6Deps ++ kf6DevDeps ++ plasmaDeps ++ x11Deps ++ [decoration];
+    buildInputs = qt6Deps ++ kf6Deps ++ kf6DevDeps ++ plasmaDeps ++ waylandDeps ++ [decoration];
     configurePhase = ''
       cmake -B build -G Ninja ${lib.concatStringsSep " " commonCmakeFlags}
     '';
@@ -160,7 +161,7 @@
     name = "aerotheme-startupfeedback";
     src = "${themeRepo}/kwin/effects_cpp/startupfeedback";
     nativeBuildInputs = commonNativeBuildInputs;
-    buildInputs = qt6Deps ++ kf6Deps ++ kf6DevDeps ++ plasmaDeps ++ x11Deps ++ [decoration];
+    buildInputs = qt6Deps ++ kf6Deps ++ kf6DevDeps ++ plasmaDeps ++ waylandDeps ++ [decoration];
     configurePhase = ''
       cmake -B build -G Ninja ${lib.concatStringsSep " " commonCmakeFlags}
     '';
@@ -176,7 +177,7 @@
     name = "aerotheme-aeroglassblur";
     src = "${themeRepo}/kwin/effects_cpp/kde-effects-aeroglassblur";
     nativeBuildInputs = commonNativeBuildInputs;
-    buildInputs = qt6Deps ++ kf6Deps ++ kf6DevDeps ++ plasmaDeps ++ x11Deps ++ [decoration];
+    buildInputs = qt6Deps ++ kf6Deps ++ kf6DevDeps ++ plasmaDeps ++ waylandDeps ++ [decoration];
     configurePhase = ''
       cmake -B build -G Ninja ${lib.concatStringsSep " " commonCmakeFlags}
     '';
@@ -192,7 +193,7 @@
     name = "aerotheme-aeroglide";
     src = "${themeRepo}/kwin/effects_cpp/aeroglide";
     nativeBuildInputs = commonNativeBuildInputs;
-    buildInputs = qt6Deps ++ kf6Deps ++ kf6DevDeps ++ plasmaDeps ++ x11Deps ++ [decoration];
+    buildInputs = qt6Deps ++ kf6Deps ++ kf6DevDeps ++ plasmaDeps ++ waylandDeps ++ [decoration];
     configurePhase = ''
       cmake -B build -G Ninja ${lib.concatStringsSep " " commonCmakeFlags}
     '';
@@ -208,7 +209,7 @@
     name = "aerotheme-corebindingsplugin";
     src = pkgs.kdePackages.libplasma.src;
     nativeBuildInputs = commonNativeBuildInputs ++ [pkgs.pkg-config];
-    buildInputs = qt6Deps ++ kf6Deps ++ kf6DevDeps ++ plasmaDeps ++ [pkgs.wayland];
+    buildInputs = qt6Deps ++ kf6Deps ++ kf6DevDeps ++ plasmaDeps ++ waylandDeps;
     postunpack = ''
       cp ${themeRepo}/misc/defaulttooltip/defaulttooltip.qml $sourceroot/src/declarativeimports/core/private/
     '';
