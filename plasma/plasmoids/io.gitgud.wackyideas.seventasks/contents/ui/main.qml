@@ -539,14 +539,14 @@ PlasmoidItem {
     }
 
     // This is called by plasmashell in response to a Meta+number shortcut.
-    function activateTaskAtIndex(index) {
+    function activateTaskAtIndex(index, modifiers) {
         if (typeof index !== "number") {
             return;
         }
 
         var task = taskList.itemAtIndex(index);
         if (task) {
-            task.leftTapHandler.leftClick();
+            task.leftTapHandler.leftClick(modifiers);
         }
     }
 

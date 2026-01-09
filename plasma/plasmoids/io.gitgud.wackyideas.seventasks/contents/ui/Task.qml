@@ -30,9 +30,9 @@ PlasmaCore.ToolTipArea {
     mainItem: showPreviews ? taskThumbnail : null
     mainText: showPreviews ? "" : model.display
     location: Plasmoid.location
-    backgroundHints: showPreviews ? "StandardBackground" : "SolidBackground"
+    // backgroundHints: showPreviews ? "StandardBackground" : "SolidBackground"
     interactive: showPreviews
-    windowTitle: showPreviews ? "seventasks-tooltip" : ""
+    // windowTitle: showPreviews ? "seventasks-tooltip" : ""
 
     onContainsMouseChanged: (containsMouse) => {
         if(tasksRoot.toolTipOpen && !showPreviews) {
@@ -602,15 +602,16 @@ TaskManagerApplet.SmartLauncherItem { }
     TapHandler {
         id: leftTapHandler
         acceptedButtons: Qt.LeftButton
-        onTapped: leftClick()
+        acceptedModifiers: Qt.NoModifier | Qt.ShiftModifier | Qt.ControlModifier | Qt.AltModifier | Qt.MetaModifier
+        onTapped: leftClick
 
-        function leftClick() {
+        function leftClick(modifiers) {
             if(tasksRoot.pinnedToolTipOpen) {
                 task.hideImmediately();
                 tasksRoot.pinnedToolTipOpen = false;
             }
 
-            TaskTools.activateTask(modelIndex(), model, point.modifiers, task, Plasmoid, tasksRoot, effectWatcher.registered);
+            TaskTools.activateTask(modelIndex(), model, modifiers, task, Plasmoid, tasksRoot, effectWatcher.registered);
         }
     }
 
@@ -1510,7 +1511,7 @@ TaskManagerApplet.SmartLauncherItem { }
             if(held) {
                 sendItemBack();
             } else {
-                leftTapHandler.leftClick();
+                leftTapHandler.leftClick(event.modifiers);
                 dragThreshold = Qt.point(-1,-1);
             }
             event.accepted = false;
